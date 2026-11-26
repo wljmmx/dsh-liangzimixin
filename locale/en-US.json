@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Quantum Messenger",
+    "description": "Connect DeepSeek Harness to Quantum Secure Messaging (量子密信): bind a smart assistant, render every message in a dedicated DSH conversation, reply through the assistant, and keep received/sent journals.",
+    "detail": "Bidirectional quantum-secure messaging: after QR quick-bind or appId/appSecret binding, inbound messages are routed to a dedicated conversation 「量子密信·对接会话」 where the model replies; quantum_and_plain (default) prefers encryption and degrades to plaintext only when unavailable, quantum_only forces encryption; every received/sent message is journaled and queryable via quantum_messenger_journal."
+  }
+}

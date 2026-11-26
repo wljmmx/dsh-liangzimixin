@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "量子安全通信助手",
+    "description": "将 DeepSeek Harness 接入量子密信（量子安全 IM）：绑定智能助理，所有消息统一渲染到专用对接会话并由模型回复，收发记录可查。",
+    "detail": "双向量子安全消息：扫码或 appId/appSecret 绑定量子密信智能助理后，入站消息统一路由到专用会话「量子密信·对接会话」渲染并生成回复；quantum_and_plain（默认）加密优先、失败降级明文，quantum_only 强制加密；收/发记录落盘可查（quantum_messenger_journal）。"
+  }
+}

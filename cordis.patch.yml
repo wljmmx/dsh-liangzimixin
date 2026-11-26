@@ -1,0 +1,10 @@
+# Bundle layer: DSH loads this file automatically when this bundle is enabled.
+# New plugin Entries must be declared under `insert:`; a top-level `- id:` row
+# would be parsed as an override of an existing entry (none exists) and skipped.
+- insert:
+    - id: liangzimixin
+      name: dsh-liangzimixin
+      config:
+        env: production
+        encryptionMode: quantum_and_plain
+        autoConnect: true
