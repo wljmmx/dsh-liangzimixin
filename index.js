@@ -18,7 +18,11 @@ import { createSessionRouter } from "./lib/messages.js";
 import { registerTools } from "./lib/tools.js";
 import { registerRpc } from "./lib/rpc.js";
 import { createWebhook } from "./lib/webhook.js";
+import { createRelay } from "./lib/relay.js";
+import { createInject } from "./lib/inject.js";
+import { createScreenWatch } from "./lib/screenwatch.js";
 import { normalizeConfig, Config } from "./lib/config.js";
+import * as store from "./lib/store.js";
 import * as sdk from "./lib/sdk.js";
 
 export { Config };
@@ -49,12 +53,48 @@ export function apply(ctx, config = {}) {
 
   const bridge = new QuantumBridge(ctx, cfg);
 
-  const router = createSessionRouter({ bridge, ctx });
+  // 机器人名解析槽：router 在 webhook 之前创建，两者通过可变槽位懒接线——
+  // router 每次转发群消息时才向 webhook 要当前的机器人名（GUI/工具可随时改）。
+  const getBotNameSlot = { current: () => "" };
+  const router = createSessionRouter({ bridge, ctx, getBotName: () => getBotNameSlot.current() });
+
+  // HTTP+HTTPS 转发 relay：随插件生命周期启动/停止。转发目标在 webServer
+  // 注入就绪后由 targetSlot 解析（跟随 DSH 实际监听端口），避免写死端口。
+  const targetSlot = { current: () => null };
+  const relay = createRelay({ cfg, log, warn, getTarget: () => targetSlot.current() });
 
   // Isomorphic webhook channel (group-bot): inbound receive route +
   // outbound pushUrl. Mounted on webServer inside the connection/webServer
   // inject below; its runtime settings are live-editable from the GUI/RPC.
-  const webhook = createWebhook({ ctx, cfg, router });
+  const webhook = createWebhook({ ctx, cfg, router, relay });
+  getBotNameSlot.current = () => webhook.getBotName();
+
+  // Local inject bridge (内网障碍下 PC 端屏幕监控捕获的群消息入口): a loopback
+  // HTTP route that normalizes a captured message and routes it into the group
+  // session as an inbound (source 'local-inject'). 与 webhook 解耦，可独立使用。
+  const inject = createInject({ ctx, router, webhook });
+
+  // Windows screen/watch of the 量子密信 PC client (same host, intranet):
+  // reads the group-chat window text, detects new @bot lines and injects them
+  // through the local inject bridge. Enable via screenwatch.enabled config.
+  // GUI 持久化的自动启动开关（screenwatch.setAuto）优先于插件配置。
+  const swAuto = store.getScreenwatchAuto();
+  if (swAuto !== null) {
+    cfg.screenwatch = { ...(cfg.screenwatch || {}), enabled: swAuto };
+  }
+  const screenwatch = createScreenWatch({ ctx, inject, webhook });
+  if (cfg.screenwatch?.enabled) {
+    screenwatch.start({
+      pollIntervalMs: cfg.screenwatch.pollIntervalMs,
+      procName: cfg.screenwatch.procName,
+      titleMatch: cfg.screenwatch.titleMatch,
+      cropFromX: cfg.screenwatch.cropFromX,
+      requireMention: cfg.screenwatch.requireMention,
+      senderPrefix: cfg.screenwatch.senderPrefix,
+      groupKey: cfg.screenwatch.groupKey,
+      groupName: cfg.screenwatch.groupName,
+    });
+  }
 
   ctx.effect(() => {
     const onInbound = ({ conversationId, text, message }) => {
@@ -68,7 +108,7 @@ export function apply(ctx, config = {}) {
     };
   }, "quantum-messenger: lifecycle");
 
-  registerTools(ctx, bridge, router, webhook);
+  registerTools(ctx, bridge, router, webhook, inject, screenwatch);
 
   // Web GUI entry point: Client (settings.section) ⇄ Host RPC over the generic
   // Connection channel. Follows the dsh-mnemon wiring: inject BOTH "connection"
@@ -91,15 +131,57 @@ export function apply(ctx, config = {}) {
       warn("[quantum-messenger] client rpc skipped: connection service unavailable");
       return;
     }
-    const disposeRpc = registerRpc(connection, bridge, ctx, webhook);
+    const disposeRpc = registerRpc(connection, bridge, ctx, webhook, inject, screenwatch);
     const disposeWebhook = webhook.register(webContext);
+    const disposeInject = inject.register(webContext);
+    // relay 目标 = DSH 本机 webServer 实际监听 origin（127.0.0.1:<port>），
+    // 即使 DSH web 端口变化 relay 也自动跟随。
+    const ws = isContext ? webContext.get("webServer") : webContext?.webServer;
+    targetSlot.current = () => {
+      try {
+        const origin = typeof ws?.getOrigin === "function" ? ws.getOrigin() : null;
+        if (typeof origin === "string" && origin) {
+          const u = new URL(origin);
+          const hostname = u.hostname;
+          const port = u.port ? Number(u.port) : u.protocol === "https:" ? 443 : 80;
+          if (hostname && Number.isFinite(port) && port > 0) {
+            return { target: hostname, targetPort: port };
+          }
+        }
+      } catch {
+        /* noop */
+      }
+      return null;
+    };
+    void relay
+      .start()
+      .catch((err) => warn("[quantum-messenger][relay] start error", { error: String(err?.message || err) }));
     return () => {
       try {
         void disposeRpc?.();
-      } catch { /* noop */ }
+      } catch {
+        /* noop */
+      }
       try {
         void disposeWebhook?.();
-      } catch { /* noop */ }
+      } catch {
+        /* noop */
+      }
+      try {
+        void disposeInject?.();
+      } catch {
+        /* noop */
+      }
+      try {
+        void relay.stop();
+      } catch {
+        /* noop */
+      }
+      try {
+        screenwatch.stop();
+      } catch {
+        /* noop */
+      }
     };
   }, "quantum-messenger: client rpc");
 

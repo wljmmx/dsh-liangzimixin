@@ -111,6 +111,54 @@ window.__ModuleLoader__.load({
       'webhook.test.fail': '测试发送失败：',
       'webhook.disabled': 'Webhook 通道已禁用，接收地址将不响应请求。',
       'webhook.copy.toast': '已复制接收地址',
+      'webhook.bot.label': '机器人名称（群内 @ 此名才触发回复）',
+      'webhook.bot.placeholder': '多个名字用逗号/顿号分隔；留空取绑定账号助理名',
+      'webhook.bot.save': '保存名称',
+      'webhook.bot.hint': '群消息文本含 @<此名> 才由该群独立会话处理并回复；未 @ 的消息只静默记录到该群历史。',
+      'webhook.groups.title': '聊天群独立对话窗口',
+      'webhook.groups.hint': '每个群一个独立 DSH 会话：保存该群消息，仅 @ 机器人名时回复。',
+      'webhook.groups.empty': '（暂无群消息）——群第一条消息到达后此处自动出现对应会话。',
+      'webhook.groups.refresh': '刷新',
+      'webhook.groups.key': '群 ID',
+      'webhook.groups.msg': '消息',
+      'webhook.groups.last': '最近活跃',
+      'webhook.groups.session': '会话',
+      // PC 端屏幕/窗口监控 + 本地注入
+      'sw.heading': 'PC 端群消息监控（本地注入）',
+      'sw.running': '运行中',
+      'sw.runningYes': '是',
+      'sw.runningNo': '否',
+      'sw.start': '启动',
+      'sw.stop': '停止',
+      'sw.capture': '抓取窗口',
+      'sw.procName': '目标进程名',
+      'sw.titleMatch': '窗口标题关键字',
+      'sw.titleMatchPh': '如：工作群',
+      'sw.injectEndpoint': '本地注入地址',
+      'sw.injectUrl': 'POST /liangzimixin/internal/inject?key=<key>',
+      'sw.injectKey': '注入 key',
+      'sw.started': '窗口监控已启动',
+      'sw.stopped': '窗口监控已停止',
+      'sw.search': '群消息查找',
+      'sw.searchPh': '关键字（消息文本或发送者）',
+      'sw.groupKeyPh': '群 ID（可选）',
+      'sw.doSearch': '查找',
+      'sw.noResult': '没有匹配消息',
+      'sw.backup': '群消息备份',
+      'sw.backupCreate': '生成备份',
+      'sw.backupDone': '备份已生成',
+      'sw.restore': '恢复',
+      'sw.restoreConfirm': '确认从备份恢复',
+      'sw.restoreDone': '已从备份恢复',
+      'sw.delete': '删除',
+      'sw.deleteConfirm': '删除备份',
+      'sw.auto': '自动启用监控',
+      'sw.autoHint': '开启后 DSH 启动时自动开始监控量子密信窗口；可在任意时刻手动启动/停止',
+      'sw.recordNon': '记录未@消息',
+      'sw.recordNonHint': '开启后，未 @机器人 的普通聊天行也会静默记入该群历史，作为后续 @ 提问时的上下文',
+      'webhook.groups.delete': '删除',
+      'webhook.groups.deleteConfirm': '确认删除群 {name}？此操作不可撤销，将同时清除该群消息历史。',
+      'webhook.groups.deleted': '群及其消息历史已删除。',
     };
 
     const en = {
@@ -194,6 +242,54 @@ window.__ModuleLoader__.load({
       'webhook.test.fail': 'Test send failed:',
       'webhook.disabled': 'Webhook channel is disabled; the receive URL will not respond.',
       'webhook.copy.toast': 'Receive URL copied',
+      'webhook.bot.label': 'Bot name (group @<name> triggers a reply)',
+      'webhook.bot.placeholder': 'Comma / J. separated aliases; empty = bound assistant name',
+      'webhook.bot.save': 'Save name',
+      'webhook.bot.hint': 'Group messages containing @<name> are handled and answered by that group\u2019s own session; non-@ messages are silently recorded to its history.',
+      'webhook.groups.title': 'Per-group conversation windows',
+      'webhook.groups.hint': 'Each group gets its own DSH session: it stores the group\u2019s messages and only replies when the bot is @\u2019d.',
+      'webhook.groups.empty': '(No group traffic yet) — a session appears here as soon as a group posts its first message.',
+      'webhook.groups.refresh': 'Refresh',
+      'webhook.groups.key': 'Group ID',
+      'webhook.groups.msg': 'Msg',
+      'webhook.groups.last': 'Last seen',
+      'webhook.groups.session': 'Session',
+      // PC-client screen/watch + local inject
+      'sw.heading': 'PC-client group monitoring (local inject)',
+      'sw.running': 'Running',
+      'sw.runningYes': 'Yes',
+      'sw.runningNo': 'No',
+      'sw.start': 'Start',
+      'sw.stop': 'Stop',
+      'sw.capture': 'Capture window',
+      'sw.procName': 'Target process',
+      'sw.titleMatch': 'Window title keyword',
+      'sw.titleMatchPh': 'e.g. work-group',
+      'sw.injectEndpoint': 'Local inject endpoint',
+      'sw.injectUrl': 'POST /liangzimixin/internal/inject?key=<key>',
+      'sw.injectKey': 'inject key',
+      'sw.started': 'Window monitor started',
+      'sw.stopped': 'Window monitor stopped',
+      'sw.search': 'Search group messages',
+      'sw.searchPh': 'Keyword (message text or sender)',
+      'sw.groupKeyPh': 'Group ID (optional)',
+      'sw.doSearch': 'Search',
+      'sw.noResult': 'No matching messages',
+      'sw.backup': 'Group message backup',
+      'sw.backupCreate': 'Create backup',
+      'sw.backupDone': 'Backup created',
+      'sw.restore': 'Restore',
+      'sw.restoreConfirm': 'Restore from backup',
+      'sw.restoreDone': 'Restored from backup',
+      'sw.delete': 'Delete',
+      'sw.deleteConfirm': 'Delete backup',
+      'sw.auto': 'Auto-start monitoring',
+      'sw.autoHint': 'When enabled, DSH will automatically start watching the Quantum Messenger window on startup; you can still start/stop manually at any time',
+      'sw.recordNon': 'Record un-@ messages',
+      'sw.recordNonHint': 'When enabled, ordinary chat lines without @bot are also silently recorded into this group historical log, serving as context for later @ questions',
+      'webhook.groups.delete': 'Delete',
+      'webhook.groups.deleteConfirm': 'Delete group {name}? This cannot be undone and will also remove its message history.',
+      'webhook.groups.deleted': 'Group and its message history deleted.',
     };
 
     /* ------------------------------------------------------- RPC plumbing */
@@ -298,6 +394,8 @@ window.__ModuleLoader__.load({
       const [enabled, setEnabled] = useState(false);
       const [publicUrl, setPublicUrl] = useState('');
       const [pushUrl, setPushUrl] = useState('');
+      const [botName, setBotName] = useState('');
+      const [groups, setGroups] = useState(null); // null = not fetched yet
       const [notice, setNotice] = useState(null);
       const [busy, setBusy] = useState(null); // 'set' | 'regen' | 'test'
       const [revealKey, setRevealKey] = useState(false);
@@ -309,7 +407,10 @@ window.__ModuleLoader__.load({
           setWh(res.value);
           setEnabled(Boolean(res.value.enabled));
           if (res.value.publicUrl != null) setPublicUrl(res.value.publicUrl);
+          if (res.value.botName != null) setBotName(res.value.botName);
         }
+        const gres = await callRpc('webhook.groups');
+        if (gres.ok) setGroups(gres.value.groups || []);
       }, []);
 
       useEffect(() => {
@@ -368,6 +469,20 @@ window.__ModuleLoader__.load({
         }
       }, [pushUrl]);
 
+      const doSaveBot = useCallback(async () => {
+        setBusy('set');
+        setNotice(null);
+        const res = await callRpc('webhook.set', { botName: botName.trim() });
+        setBusy(null);
+        if (res.ok) {
+          if (res.value?.status) setWh(res.value.status);
+          setNotice({ kind: 'ok', text: t('webhook.notice.saved') });
+          load();
+        } else {
+          setNotice({ kind: 'error', text: res.error?.message || errorText(t('notice.error'), res) });
+        }
+      }, [botName, load]);
+
       const doTest = useCallback(async () => {
         setBusy('test');
         setNotice(null);
@@ -396,6 +511,21 @@ window.__ModuleLoader__.load({
           setNotice({ kind: 'error', text: errorText(t('notice.error'), res) });
         }
       }, []);
+
+      const doDeleteGroup = useCallback(async (groupKey, title) => {
+        const name = title || String(groupKey);
+        if (!window.confirm(t('webhook.groups.deleteConfirm').replace('{name}', name))) return;
+        setBusy('delete-group');
+        setNotice(null);
+        const res = await callRpc('webhook.groupDelete', { groupKey });
+        setBusy(null);
+        if (res.ok) {
+          setNotice({ kind: 'ok', text: t('webhook.groups.deleted') });
+          load();
+        } else {
+          setNotice({ kind: 'error', text: errorText(t('notice.error'), res) });
+        }
+      }, [load]);
 
       const doCopyReceive = useCallback(async () => {
         if (!wh?.receiveUrl) return;
@@ -465,6 +595,20 @@ window.__ModuleLoader__.load({
           ),
         ),
 
+        // bot name (@机器人名 触发开关)
+        h('div', { style: { marginTop: 10, display: 'grid', gridTemplateColumns: '1fr', gap: 6 } },
+          h('div', null,
+            labelEl(t('webhook.bot.label')),
+            h('div', { style: { display: 'flex', gap: 8, marginTop: 4 } },
+              inputEl(botName, setBotName, t('webhook.bot.placeholder')),
+              ghostBtn(t('webhook.bot.save'), doSaveBot, busyAll),
+            ),
+            h('div', { style: { color: 'var(--dsw-alias-label-secondary)', fontSize: 11, marginTop: 4 } },
+              t('webhook.bot.hint'),
+            ),
+          ),
+        ),
+
         // inbound key
         h('div', { style: { marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 } },
           h('code', { style: { fontSize: 12, wordBreak: 'break-all' } },
@@ -497,11 +641,240 @@ window.__ModuleLoader__.load({
           ),
         ),
 
+        // per-group conversation windows
+        h('div', { style: { marginTop: 14, borderTop: '1px solid var(--dsw-alias-border-l1)', paddingTop: 12 } },
+          h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 } },
+            h('div', { style: { fontWeight: 600 } }, t('webhook.groups.title')),
+            ghostBtn(t('webhook.groups.refresh'), load, busyAll),
+          ),
+          h('div', { style: { color: 'var(--dsw-alias-label-secondary)', fontSize: 11, marginTop: 4, marginBottom: 6 } },
+            t('webhook.groups.hint'),
+          ),
+          groups === null
+            ? h('div', { style: { color: 'var(--dsw-alias-label-secondary)', fontSize: 12 } }, t('action.busy'))
+            : groups.length === 0
+              ? h('div', { style: { color: 'var(--dsw-alias-label-secondary)', fontSize: 12 } }, t('webhook.groups.empty'))
+              : h('div', { style: { display: 'grid', gap: 6 } },
+                  groups.map((g) => h('div', {
+                    key: String(g.groupKey),
+                    style: {
+                      padding: '8px 10px', borderRadius: 6,
+                      border: '1px solid var(--dsw-alias-border-l1)',
+                      background: 'var(--dsw-alias-bg-base, #00000018)',
+                      fontSize: 12,
+                    },
+                  }, [
+                    h('div', { style: { fontWeight: 600 } }, g.title || String(g.groupKey)),
+                    h('div', {
+                      style: {
+                        color: 'var(--dsw-alias-label-secondary)', marginTop: 2,
+                        fontFamily: 'monospace', wordBreak: 'break-all',
+                      },
+                    },
+                      `${t('webhook.groups.key')}: ${g.groupKey}   ${t('webhook.groups.session')}: ${g.sessionId}`),
+                    h('div', {
+                      style: { color: 'var(--dsw-alias-label-secondary)', marginTop: 2 },
+                    },
+                      `${t('webhook.groups.msg')}: ${g.messageCount ?? 0}   ${t('webhook.groups.last')}: ${g.lastMessageAt ? new Date(g.lastMessageAt).toLocaleString() : '—'}`),
+                    h('div', { style: { display: 'flex', justifyContent: 'flex-end', marginTop: 4 } },
+                      ghostBtn(t('webhook.groups.delete'), () => doDeleteGroup(g.groupKey, g.title), busyAll, 'danger')),
+                  ])),
+                ),
+        ),
+
         h(Notice, { kind: notice?.kind, text: notice?.text }),
       );
     }
 
     /* ------------------------------------------------ settings page widget */
+    function ScreenwatchCard() {
+      const [sw, setSw] = useState(null);
+      const [inj, setInj] = useState(null);
+      const [procName, setProcName] = useState('');
+      const [titleMatch, setTitleMatch] = useState('');
+      const [q, setQ] = useState('');
+      const [qGroup, setQGroup] = useState('');
+      const [cap, setCap] = useState(null);
+      const [search, setSearch] = useState(null);
+      const [backups, setBackups] = useState(null);
+      const [notice, setNotice] = useState(null);
+      const [busy, setBusy] = useState(null);
+      const [autoOn, setAutoOn] = useState(false);
+      const [recordNonOn, setRecordNonOn] = useState(true);
+
+      const load = useCallback(async () => {
+        const r1 = await callRpc('screenwatch.status');
+        if (r1.ok) {
+          setSw(r1.value);
+          setAutoOn(!!(r1.value?.runningCfg?.enabled ?? r1.value?.config?.enabled));
+          setRecordNonOn(!!(r1.value?.runningCfg?.recordNonMention ?? r1.value?.config?.recordNonMention ?? true));
+        }
+        const r2 = await callRpc('inject.status');
+        if (r2.ok) setInj(r2.value);
+        const r3 = await callRpc('webhook.backup.list');
+        if (r3.ok) setBackups(r3.value.backups || []);
+      }, []);
+      useEffect(() => {
+        load();
+        const timer = setInterval(load, 8000);
+        return () => clearInterval(timer);
+      }, [load]);
+
+      const card = {
+        background: 'var(--dsw-alias-bg-layer-1)',
+        border: '1px solid var(--dsw-alias-border-l1)',
+        borderRadius: 10, padding: '16px 18px',
+      };
+      const heading = (txt) => h('h3', { style: { margin: '0 0 10px', fontSize: 14, fontWeight: 600 } }, txt);
+      const label = (txt) => h('div', { style: { fontSize: 12, marginBottom: 4, color: 'var(--dsw-alias-label-secondary)' } }, txt);
+      const input = (val, set, ph) => h('input', {
+        value: val, placeholder: ph || '',
+        onChange: (e) => set(e.target.value),
+        style: { width: '100%', boxSizing: 'border-box', padding: '6px 8px', borderRadius: 6,
+          background: 'var(--dsw-alias-bg-layer-0)', color: 'var(--dsw-alias-fg)',
+          border: '1px solid var(--dsw-alias-border-l1)', fontSize: 13 },
+      });
+      const btn = (txt, fn, dis, danger) => h('button', {
+        type: 'button', onClick: fn, disabled: dis,
+        style: { padding: '6px 12px', borderRadius: 6, cursor: dis ? 'default' : 'pointer',
+          background: danger ? 'var(--dsw-alias-state-error-bg, #3a1d1d)' : 'var(--dsw-alias-bg-layer-2)',
+          color: 'var(--dsw-alias-fg)', border: '1px solid var(--dsw-alias-border-l1)', fontSize: 13 },
+      }, txt);
+      const note = (r) => r && !r.ok ? errorText(t('notice.error'), r) : '';
+      const setAny = async (k, p) => { const r = await callRpc(k, p); setNotice({ kind: r.ok ? 'ok' : 'error', text: r.ok ? '' : note(r) }); return r; };
+
+      const doStart = useCallback(async () => {
+        setBusy('start'); setNotice(null);
+        const r = await callRpc('screenwatch.start', { procName, titleMatch });
+        setBusy(null); if (r.ok) { setSw(r.value); setNotice({ kind: 'ok', text: t('sw.started') }); }
+        else setNotice({ kind: 'error', text: note(r) });
+      }, [procName, titleMatch]);
+      const doStop = useCallback(async () => {
+        setBusy('stop'); setNotice(null);
+        const r = await callRpc('screenwatch.stop'); setBusy(null);
+        if (r.ok) { setSw({ ...sw, running: false }); setNotice({ kind: 'ok', text: t('sw.stopped') }); }
+        else setNotice({ kind: 'error', text: note(r) });
+      }, [sw]);
+      const doCapture = useCallback(async () => {
+        setBusy('cap'); setNotice(null);
+        const r = await callRpc('screenwatch.capture', { procName, titleMatch }); setBusy(null);
+        if (r.ok) setCap(r.value); else setNotice({ kind: 'error', text: note(r) });
+      }, [procName, titleMatch]);
+      const doSearch = useCallback(async () => {
+        setBusy('search'); setNotice(null);
+        const r = await callRpc('webhook.groupSearch', { query: q, groupKey: qGroup, limit: 50 }); setBusy(null);
+        if (r.ok) setSearch(r.value); else setNotice({ kind: 'error', text: note(r) });
+      }, [q, qGroup]);
+      const doBackup = useCallback(async () => {
+        setBusy('backup'); setNotice(null);
+        const r = await callRpc('webhook.backup.create'); setBusy(null);
+        if (r.ok) { setNotice({ kind: 'ok', text: `${t('sw.backupDone')}: ${r.value.file}` }); load(); }
+        else setNotice({ kind: 'error', text: note(r) });
+      }, []); // eslint-disable-line react-hooks/exhaustive-deps
+      const doRestore = useCallback(async (name) => {
+        if (!window.confirm(`${t('sw.restoreConfirm')} ${name}？`)) return;
+        setBusy('restore'); setNotice(null);
+        const r = await callRpc('webhook.backup.restore', { name }); setBusy(null);
+        setNotice({ kind: r.ok ? 'ok' : 'error', text: r.ok ? t('sw.restoreDone') : note(r) });
+      }, []);
+      const doDeleteBackup = useCallback(async (name) => {
+        if (!window.confirm(`${t('sw.deleteConfirm')} ${name}？`)) return;
+        setBusy('del'); setNotice(null);
+        const r = await callRpc('webhook.backup.delete', { name }); setBusy(null);
+        if (r.ok) load(); else setNotice({ kind: 'error', text: note(r) });
+      }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+      const doSetAuto = useCallback(async (e) => {
+        const next = e.target.checked;
+        setBusy('auto'); setNotice(null);
+        const r = await callRpc('screenwatch.setAuto', { enabled: next });
+        setBusy(null);
+        if (r.ok) setAutoOn(next);
+        else setNotice({ kind: 'error', text: note(r) });
+      }, []);
+
+      const doSetRecordNon = useCallback(async (e) => {
+        const next = e.target.checked;
+        setBusy('recordNon'); setNotice(null);
+        const r = await callRpc('screenwatch.setRecordNonMention', { enabled: next });
+        setBusy(null);
+        if (r.ok) setRecordNonOn(next);
+        else setNotice({ kind: 'error', text: note(r) });
+      }, []);
+
+      return h('div', { style: card },
+        heading(t('sw.heading')),
+        h('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' } },
+          h('span', { style: { color: 'var(--dsw-alias-label-secondary)' } },
+            `${t('sw.running')}: ${sw?.running ? t('sw.runningYes') : t('sw.runningNo')}`),
+          btn(t('sw.start'), doStart, busy !== null),
+          btn(t('sw.stop'), doStop, busy !== null || !sw?.running),
+          btn(t('sw.capture'), doCapture, busy !== null || sw?.running),
+          h('label', { style: { display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' } },
+            h('input', {
+              type: 'checkbox',
+              checked: autoOn,
+              disabled: busy !== null,
+              onChange: doSetAuto,
+              style: { width: 16, height: 16, accentColor: 'var(--dsw-alias-brand-primary)' },
+            }),
+            h('span', null, t('sw.auto')),
+          ),
+          h('label', { style: { display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' } },
+            h('input', {
+              type: 'checkbox',
+              checked: recordNonOn,
+              disabled: busy !== null,
+              onChange: doSetRecordNon,
+              style: { width: 16, height: 16, accentColor: 'var(--dsw-alias-brand-primary)' },
+            }),
+            h('span', null, t('sw.recordNon')),
+          ),
+        ),
+        h('div', { style: { fontSize: 11, color: 'var(--dsw-alias-label-secondary)', marginTop: 4 } },
+          t('sw.autoHint')),
+        h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 } },
+          h('div', null, label(t('sw.procName')), input(procName, setProcName, 'QuantumMessenger.exe')),
+          h('div', null, label(t('sw.titleMatch')), input(titleMatch, setTitleMatch, t('sw.titleMatchPh'))),
+        ),
+        inj ? h('div', { style: { marginTop: 10, fontSize: 12, color: 'var(--dsw-alias-label-secondary)', wordBreak: 'break-all' } },
+          `${t('sw.injectEndpoint')}: ${t('sw.injectUrl')}${inj.key ? `  ${t('sw.injectKey')}: ${inj.key}` : ''}`)
+          : null,
+        sw?.lastError ? h('div', { style: { marginTop: 6, fontSize: 12, color: 'var(--dsw-alias-state-warn-primary)' } }, `⚠ ${sw.lastError}`) : null,
+        sw?.stats ? h('div', { style: { marginTop: 6, fontSize: 12, color: 'var(--dsw-alias-label-secondary)' } },
+          `captures=${sw.stats.captures} injected=${sw.stats.injected} silent=${sw.stats.silent} lastRun=${sw.lastRunAt || '-'}`) : null,
+
+        // search
+        h('hr', { style: { border: 'none', borderTop: '1px solid var(--dsw-alias-border-l1)', margin: '16px 0' } }),
+        h('div', { style: { fontWeight: 600, marginBottom: 6 } }, t('sw.search')),
+        h('div', { style: { display: 'flex', gap: 8 } },
+          h('div', { style: { flex: 2 } }, input(q, setQ, t('sw.searchPh'))),
+          h('div', { style: { flex: 1 } }, input(qGroup, setQGroup, t('sw.groupKeyPh'))),
+          btn(t('sw.doSearch'), doSearch, busy !== null),
+        ),
+        search ? h('div', { style: { marginTop: 8, maxHeight: 220, overflow: 'auto', fontSize: 12 } },
+          search.count === 0 ? h('div', { style: { color: 'var(--dsw-alias-label-secondary)' } }, t('sw.noResult'))
+            : search.results.map((m, i) => h('div', { key: i, style: { padding: '4px 0', borderBottom: '1px solid var(--dsw-alias-border-l1)' } },
+              `${m.t.slice(0, 19)} [${m.groupName || m.groupKey}] ${m.senderId}${m.mention ? ' @' : ''}: ${m.text}`)))
+          : null,
+
+        // backup
+        h('hr', { style: { border: 'none', borderTop: '1px solid var(--dsw-alias-border-l1)', margin: '16px 0' } }),
+        h('div', { style: { display: 'flex', gap: 8, alignItems: 'center' } },
+          h('div', { style: { fontWeight: 600, flex: 1 } }, t('sw.backup')),
+          btn(t('sw.backupCreate'), doBackup, busy !== null),
+        ),
+        backups && backups.length
+          ? h('div', { style: { marginTop: 8, fontSize: 12 } }, backups.map((b) => h('div', { key: b.name, style: { display: 'flex', gap: 8, alignItems: 'center', padding: '3px 0' } },
+              h('span', { style: { flex: 1, wordBreak: 'break-all' } }, `${b.name} (${b.messages} msgs)`),
+              btn(t('sw.restore'), () => doRestore(b.name), busy !== null),
+              btn(t('sw.delete'), () => doDeleteBackup(b.name), busy !== null, true))))
+          : null,
+
+        h(Notice, { kind: notice?.kind, text: notice?.text }),
+      );
+    }
+
     function Section() {
       const [status, setStatus] = useState(null);
       const [notice, setNotice] = useState(null); // {kind, text}
@@ -768,6 +1141,8 @@ window.__ModuleLoader__.load({
             ),
 
         h(WebhookCard, null),
+
+        h(ScreenwatchCard, null),
 
         h(Notice, { kind: notice?.kind, text: notice?.text }),
       );

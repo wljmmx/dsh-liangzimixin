@@ -35446,7 +35446,10 @@ var MessagePipe = class _MessagePipe {
         contentObj = callbackData.content;
       }
     }
-    if (callbackData.eventType !== "callback:direct") {
+    // DSH 定制：群聊事件（callback:group）与私聊（callback:direct）都放行。
+    // 原生 SDK 只放行 private；量子密信长连接会推送群回调，需在此放行，
+    // 由上层 bridge/messages 按 chatType 分流到「每群独立对话窗口」。
+    if (callbackData.eventType !== "callback:direct" && callbackData.eventType !== "callback:group") {
       log11.debug("\u2139\uFE0F \u5FFD\u7565\u975E\u76EE\u6807\u4E8B\u4EF6", { eventType: callbackData.eventType });
       return;
     }
@@ -35458,7 +35461,10 @@ var MessagePipe = class _MessagePipe {
       content: JSON.stringify(contentObj),
       timestamp: Date.now(),
       isEncrypted,
-      fileEncryptionMeta
+      fileEncryptionMeta,
+      eventType: callbackData.eventType,
+      groupId: callbackData.groupId ?? null,
+      chatType: callbackData.eventType === "callback:group" ? "group" : "direct"
     };
     log11.debug("\u{1F4E8} \u89E3\u6790 WS \u5E27", { messageId: msg.messageId, eventType: callbackData.eventType });
     if (this.dedup.isDuplicate(msg.messageId)) {
@@ -37592,7 +37598,10 @@ async function initPlugin(accountConfig) {
         content: JSON.stringify(content),
         timestamp: internalMsg.timestamp,
         isEncrypted: internalMsg.isEncrypted ?? false,
-        fileEncryptionMeta: internalMsg.fileEncryptionMeta
+        fileEncryptionMeta: internalMsg.fileEncryptionMeta,
+        eventType: internalMsg.eventType,
+        groupId: internalMsg.groupId ?? null,
+        chatType: internalMsg.chatType ?? "direct"
       };
       try {
         _onMessage(sdkMsg);
@@ -39442,8 +39451,8 @@ var quantumImPlugin = {
   },
   /** 渠道能力声明 — 告知 SDK 本插件支持哪些功能 */
   capabilities: {
-    chatTypes: ["direct"],
-    // 仅支持私聊 (不支持群聊)
+    chatTypes: ["direct", "group"],
+    // 支持私聊 + 群聊：长连接 callback:group 推送到「每群独立对话窗口」
     media: true,
     // 支持媒体消息 (图片/文件)
     reactions: false,
